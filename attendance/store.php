@@ -27,7 +27,16 @@ $remarks = trim($_POST['remarks'] ?? '');
 
 $allowedStatuses = ['present', 'absent', 'late', 'excused'];
 
-$dateObject = DateTime::createFromFormat('!Y-m-d', $attendance_date);
+$dateObject = DateTime::createFromFormat('!Y-m-d', $date);
+if (
+    !$dateObject ||
+    $dateObject->format('Y-m-d') !== $date ||
+    !in_array($status, $allowedStatuses, true) ||
+    strlen($remarks) > 255
+) {
+    set_flash('error', 'Please enter valid attendance information.');
+    redirect('attendance/edit.php?id=' . $id);
+}
 
 if (
     !ctype_digit((string) $student_id) ||
