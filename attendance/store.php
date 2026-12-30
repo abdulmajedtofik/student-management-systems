@@ -55,7 +55,7 @@ if (
 try {
     $studentCheck = $pdo->prepare(
         "SELECT id FROM students
-         WHERE id = :id AND archived_at IS NULL"
+         WHERE id = :id AND archived_at IS NULL AND status =active"
     );
 
     $studentCheck->execute([
